@@ -1,0 +1,89 @@
+| Düğüm etiketi (Label) | Özellikleri (Property) |
+| ---                   | --- |
+| Musteri               | musteri_id, ad, sehir |
+| Urun                  | urun_id, ad, fiyat, stok |
+| Kategori              | kategori_id, ad |
+
+| İlişki türü     | Başlangıç düğümü | Bitiş düğümü |
+| ---             | ---              | --- |
+| SATIN_ALDI      | Musteri          | Urun |
+| AIT             | Urun             | Kategori |
+
+// Müşteri düğümünün oluşturulması
+CREATE (m:Musteri {
+    musteri_id: 1,
+    ad: 'Ayşe',
+    sehir: 'Bursa'
+      }),
+    (m1:Musteri {
+        musteri_id: 2,
+        ad: 'Mehmet',
+        sehir: 'İstanbul'
+     }),
+    (m2:Musteri {
+        musteri_id: 3,
+        ad: 'Zeynep',
+        sehir: 'Bursa'
+     })
+RETURN m, m1, m2;
+
+
+// Ürün düğümlerinin oluşturulması
+CREATE
+    (u1:Urun {
+        urun_id: 'U101',
+        ad: 'City X1',
+        fiyat: 25000,
+        stok: 12
+    }),
+    (u2:Urun {
+        urun_id: 'U102',
+        ad: 'Sport X2',
+        fiyat: 35000,
+        stok: 4
+    }),
+    (u3:Urun {
+        urun_id: 'U103',
+        ad: 'Sport X3',
+        fiyat: 42000,
+        stok: 3
+    })
+RETURN u1, u2, u3;
+
+// Kategori düğümlerinin oluşturulması
+CREATE
+    (k1:Kategori {
+        kategori_id: 1,
+        ad: 'Şehir'
+    }),
+    (k2:Kategori {
+        kategori_id: 2,
+        ad: 'Performans'
+    })
+RETURN k1, k2;
+
+// Bütün düğümlerin görüntülenmesi
+MATCH (n)
+RETURN n;
+
+// Yalnızca müşteri düğümlerinin görüntülenmesi
+MATCH (m:Musteri)
+RETURN m;
+
+// Müşterilerin belirli özelliklerinin listelenmesi
+MATCH (m:Musteri)
+RETURN m.ad, m.sehir;
+
+// Sonuç sütunlarının yeniden isimlendirilmesi
+MATCH (m:Musteri)
+RETURN m.ad AS Musteri_Adi,
+       m.sehir AS Sehir;
+
+// Düğüm sayılarının kontrol edilmesi:
+MATCH (n)
+RETURN labels(n) AS Etiket,
+       count(n) AS Adet;
+
+// İlişki sayısının kontrol edilmesi:
+MATCH ()-[r]->()
+RETURN count(r) AS Iliski_Sayisi;
