@@ -1,7 +1,14 @@
 // =======================================
 // VOLTRIDE VERİ TABANININ OLUŞTURULMASI
 // =======================================
+// DİKKAT:
+// Geçen hafta veri tabanını yanlış veya eksik
+// oluşturduysanız aşağıdaki sorguyu çalıştırınız.
+// Bu sorgu TÜM düğümleri ve ilişkileri siler.
 
+// MATCH (n) DETACH DELETE n;
+
+// Ardından düğüm oluşturma sorgularını çalıştırınız.
 CREATE
     // Müşteri düğümleri
     (m1:Musteri {
