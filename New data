@@ -27,7 +27,7 @@ CREATE (m:Musteri {
      })
 RETURN m, m1, m2;
 
-
+//---------------------------------------------------------
 // Ürün düğümlerinin oluşturulması
 CREATE
     (u1:Urun {
@@ -50,6 +50,7 @@ CREATE
     })
 RETURN u1, u2, u3;
 
+//---------------------------------------------------------
 // Kategori düğümlerinin oluşturulması
 CREATE
     (k1:Kategori {
@@ -62,23 +63,28 @@ CREATE
     })
 RETURN k1, k2;
 
+//---------------------------------------------------------
 // Bütün düğümlerin görüntülenmesi
 MATCH (n)
 RETURN n;
 
+//---------------------------------------------------------
 // Yalnızca müşteri düğümlerinin görüntülenmesi
 MATCH (m:Musteri)
 RETURN m;
 
+//---------------------------------------------------------
 // Müşterilerin belirli özelliklerinin listelenmesi
 MATCH (m:Musteri)
 RETURN m.ad, m.sehir;
 
+//---------------------------------------------------------
 // Sonuç sütunlarının yeniden isimlendirilmesi
 MATCH (m:Musteri)
 RETURN m.ad AS Musteri_Adi,
        m.sehir AS Sehir;
 
+//---------------------------------------------------------
 // Düğüm sayılarının kontrol edilmesi:
 MATCH (n)
 RETURN labels(n) AS Etiket,
