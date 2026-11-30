@@ -1,0 +1,68 @@
+// =======================================
+// VOLTRIDE VERİ TABANININ OLUŞTURULMASI
+// =======================================
+
+CREATE
+    // Müşteri düğümleri
+    (m1:Musteri {
+        musteri_id: 1,
+        ad: 'Ayşe',
+        sehir: 'Bursa'
+    }),
+    (m2:Musteri {
+        musteri_id: 2,
+        ad: 'Mehmet',
+        sehir: 'İstanbul'
+    }),
+    (m3:Musteri {
+        musteri_id: 3,
+        ad: 'Zeynep',
+        sehir: 'Bursa'
+    }),
+
+    // Ürün düğümleri
+    (u1:Urun {
+        urun_id: 'U101',
+        ad: 'City X1',
+        fiyat: 25000,
+        stok: 12
+    }),
+    (u2:Urun {
+        urun_id: 'U102',
+        ad: 'Sport X2',
+        fiyat: 35000,
+        stok: 4
+    }),
+    (u3:Urun {
+        urun_id: 'U103',
+        ad: 'Sport X3',
+        fiyat: 42000,
+        stok: 3
+    }),
+
+    // Kategori düğümleri
+    (k1:Kategori {
+        kategori_id: 1,
+        ad: 'Şehir'
+    }),
+    (k2:Kategori {
+        kategori_id: 2,
+        ad: 'Performans'
+    })
+
+RETURN m1, m2, m3, u1, u2, u3, k1, k2;
+
+//-----------------------------------------------
+// Aşağıdaki sorguları ayrı ayrı çalıştırabilirsiniz.
+// Bütün düğümleri görüntüleme:
+MATCH (n)
+RETURN n;
+
+//Düğüm sayılarının kontrol edilmesi:
+MATCH (n)
+RETURN labels(n) AS Etiket,
+       count(n) AS Adet;
+
+//İlişki sayısının kontrol edilmesi:
+MATCH ()-[r]->()
+RETURN count(r) AS Iliski_Sayisi;
